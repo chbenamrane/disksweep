@@ -1,0 +1,57 @@
+{
+  "name": "disksweep",
+  "version": "1.0.0",
+  "description": "Disk space cleaner for Windows that shows every file before deleting it",
+  "main": "src/main/main.js",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "author": "Chams eddine BENAMRANE",
+  "build": {
+    "appId": "app.disksweep.cleaner",
+    "productName": "DiskSweep",
+    "files": [
+      "src/**/*",
+      "package.json",
+      "LICENSE"
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true,
+      "enableEmbeddedAsarIntegrityValidation": true
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": false,
+      "artifactName": "DiskSweep-Setup-${version}.${ext}",
+      "license": "LICENSE",
+      "installerLanguages": [
+        "fr_FR",
+        "en_US"
+      ],
+      "shortcutName": "DiskSweep"
+    }
+  },
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chbenamrane/disksweep.git"
+  }
+}

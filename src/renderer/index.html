@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>DiskSweep</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>DiskSweep</h1>
+    <button id="scan" class="primary">Analyser</button>
+    <button id="scan-admin" disabled title="Demande l'autorisation UAC">🛡 Analyser les dossiers système</button>
+    <span id="status" role="status"></span>
+  </header>
+  <main>
+    <section id="categories" aria-label="Catégories"></section>
+    <section id="detail" aria-label="Liste des fichiers">
+      <h2 id="detail-title">Cliquez sur « Analyser »</h2>
+      <p id="detail-info">Rien n'est supprimé sans votre confirmation.</p>
+      <input id="search" type="search" placeholder="Filtrer par nom ou chemin" hidden>
+      <ul id="items"></ul>
+      <button id="more" hidden>Afficher plus</button>
+    </section>
+  </main>
+  <footer>
+    <span id="total">Aucune sélection</span>
+    <button id="clean" class="danger" disabled>Supprimer la sélection…</button>
+  </footer>
+  <script src="renderer.js"></script>
+</body>
+</html>
