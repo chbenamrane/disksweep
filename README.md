@@ -5,6 +5,8 @@
 
 **A disk space cleaner for Windows that shows what it is about to delete, deletes only what you tick and confirm, and never follows junctions or symbolic links.**
 
+**[Download the Windows installer](https://github.com/chbenamrane/disksweep/releases/latest)** (not code signed)
+
 [Version française](README.fr.md) · The user interface is in French.
 
 ![DiskSweep listing browser cache files before deletion (demo data)](docs/screenshot.png)

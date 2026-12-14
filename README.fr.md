@@ -5,6 +5,8 @@
 
 **Un nettoyeur d'espace disque pour Windows qui montre ce qu'il va supprimer, ne supprime que ce que vous cochez et confirmez, et ne suit jamais les jonctions ni les liens symboliques.**
 
+**[Télécharger l'installateur Windows](https://github.com/chbenamrane/disksweep/releases/latest)** (non signé)
+
 [English version](README.md)
 
 ![DiskSweep affichant les fichiers de cache avant suppression (données de démonstration)](docs/screenshot.png)
