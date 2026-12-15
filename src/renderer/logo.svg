@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b8bff"/>
+      <stop offset="1" stop-color="#1746a8"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
+  <!-- the disk: a ring whose missing quarter is the space won back -->
+  <path d="M128 54 A74 74 0 1 0 202 128" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round"/>
+  <circle cx="128" cy="128" r="17" fill="#fff"/>
+  <!-- sparkles: cleaned -->
+  <path d="M184 38 Q190 68 220 74 Q190 80 184 110 Q178 80 148 74 Q178 68 184 38 Z" fill="#7ff0c8"/>
+  <path d="M220 100 Q222 112 234 114 Q222 116 220 128 Q218 116 206 114 Q218 112 220 100 Z" fill="#7ff0c8"/>
+</svg>

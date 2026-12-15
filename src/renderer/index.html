@@ -8,6 +8,7 @@
 </head>
 <body>
   <header>
+    <img src="logo.svg" alt="" width="32" height="32">
     <h1>DiskSweep</h1>
     <button id="scan" class="primary">Analyser</button>
     <button id="scan-admin" disabled title="Demande l'autorisation UAC">🛡 Analyser les dossiers système</button>
@@ -24,8 +25,9 @@
     </section>
   </main>
   <footer>
+    <label><input id="select-all" type="checkbox" disabled> Tout sélectionner</label>
     <span id="total">Aucune sélection</span>
-    <button id="clean" class="danger" disabled>Supprimer la sélection…</button>
+    <button id="clean" class="danger" disabled>Lancer le nettoyage…</button>
   </footer>
   <script src="renderer.js"></script>
 </body>

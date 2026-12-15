@@ -171,6 +171,7 @@ function startApp() {
       minWidth: 800,
       minHeight: 560,
       title: 'DiskSweep',
+      icon: path.join(__dirname, '..', 'renderer', 'icon.png'),
       autoHideMenuBar: true,
       webPreferences: {
         preload: path.join(__dirname, 'preload.js'),

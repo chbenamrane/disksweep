@@ -7,6 +7,7 @@ let categories = [];
 let current = null;
 let offset = 0;
 let busy = false;
+let systemScanned = false;
 const chosen = new Set(); // category ids, empty until the user ticks one
 const excluded = new Map(); // category id -> Map(item number -> size)
 
@@ -41,8 +42,16 @@ function renderTotal() {
   const picked = categories.filter((c) => chosen.has(c.id) && selectable(c));
   const size = picked.reduce((n, c) => n + selectedSize(c), 0);
   const found = categories.reduce((n, c) => n + (c.size || 0), 0);
-  $('total').textContent = `Récupérable : ${formatSize(found)} — sélection : ${formatSize(size)} (${picked.length} catégorie(s))`;
+  let text = `Récupérable : ${formatSize(found)} — sélection : ${formatSize(size)} (${picked.length} catégorie(s))`;
+  if (categories.some((c) => c.scanned) && !systemScanned) text += ' — dossiers système pas encore analysés';
+  $('total').textContent = text;
   $('clean').disabled = busy || !picked.length;
+
+  const all = categories.filter(selectable);
+  const complete = all.length > 0 && all.every((c) => chosen.has(c.id) && selectedSize(c) === (c.size || 0));
+  $('select-all').disabled = busy || !all.length;
+  $('select-all').checked = complete;
+  $('select-all').indeterminate = !complete && picked.length > 0;
 }
 
 function renderCategories() {
@@ -142,6 +151,7 @@ $('scan').addEventListener('click', () =>
   operation(async () => {
     chosen.clear();
     excluded.clear();
+    systemScanned = false;
     categories = await window.cleaner.scan();
     current ||= categories[0].id;
   }),
@@ -155,8 +165,19 @@ $('scan-admin').addEventListener('click', () =>
       excluded.delete(c.id);
     }
     categories = await window.cleaner.scanAdmin();
+    systemScanned = true;
   }),
 );
+
+// Everything that can be cleaned, every file included. Nothing is deleted before the confirmation.
+$('select-all').addEventListener('change', async () => {
+  const checked = $('select-all').checked;
+  chosen.clear();
+  excluded.clear();
+  if (checked) for (const c of categories.filter(selectable)) chosen.add(c.id);
+  renderCategories();
+  if (current) await show(current);
+});
 
 $('clean').addEventListener('click', () =>
   operation(async () => {

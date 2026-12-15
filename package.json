@@ -1,6 +1,6 @@
 {
   "name": "disksweep",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Disk space cleaner for Windows that shows every file before deleting it",
   "main": "src/main/main.js",
   "license": "MIT",
@@ -33,7 +33,8 @@
       "enableEmbeddedAsarIntegrityValidation": true
     },
     "win": {
-      "target": "nsis"
+      "target": "nsis",
+      "icon": "build/icon.ico"
     },
     "nsis": {
       "oneClick": false,

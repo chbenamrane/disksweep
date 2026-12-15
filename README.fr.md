@@ -1,3 +1,5 @@
+<img src="src/renderer/logo.svg" alt="" width="96">
+
 # DiskSweep
 
 [![CI](https://github.com/chbenamrane/disksweep/actions/workflows/ci.yml/badge.svg)](https://github.com/chbenamrane/disksweep/actions/workflows/ci.yml)
@@ -49,7 +51,7 @@ npm run dist
 1. Cliquez sur **Analyser**.
 2. Si besoin, **Analyser les dossiers système** (fenêtre UAC).
 3. Ouvrez une catégorie pour voir ses fichiers, puis cochez ce qu'il faut nettoyer. Rien n'est coché par défaut.
-4. **Supprimer la sélection…**, puis confirmez.
+4. Ou cochez **Tout sélectionner**. **Lancer le nettoyage…**, puis confirmez.
 
 Les détails techniques, les règles de sécurité et les tests sont décrits dans la [version anglaise](README.md).
 

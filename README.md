@@ -1,3 +1,5 @@
+<img src="src/renderer/logo.svg" alt="" width="96">
+
 # DiskSweep
 
 [![CI](https://github.com/chbenamrane/disksweep/actions/workflows/ci.yml/badge.svg)](https://github.com/chbenamrane/disksweep/actions/workflows/ci.yml)
@@ -31,6 +33,7 @@
 
 - Scan by category with the reclaimable size of each.
 - Nothing is selected by default. Files can be reviewed, filtered and unticked one by one.
+- **Tout sélectionner** ticks every category that can be cleaned, then **Lancer le nettoyage** runs it.
 - A native confirmation dialog before any deletion.
 - UAC elevation only for system folders.
 
@@ -63,7 +66,7 @@ Then:
 1. Click **Analyser** to scan.
 2. Optionally click **Analyser les dossiers système** (UAC prompt) to size the folders that need administrator rights.
 3. Click a category to see its files, then tick the categories to clean.
-4. Click **Supprimer la sélection…** and confirm. Windows asks for administrator rights if a system category is ticked.
+4. Or tick **Tout sélectionner**. Click **Lancer le nettoyage…** and confirm. Windows asks for administrator rights if a system category is ticked.
 
 ## Configuration
 
